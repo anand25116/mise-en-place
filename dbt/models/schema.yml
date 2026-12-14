@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: dim_recipe
+    description: One row per recipe with allergen and diet flags. A recipe with an unparsed line is never called free of anything.
+    columns:
+      - name: recipe_id
+        tests: [unique, not_null]
+      - name: title
+        tests: [not_null]
+      - name: rating
+        tests:
+          - dbt_utils_free_range:
+              min_value: 0
+              max_value: 5
+  - name: dim_ingredient
+    columns:
+      - name: ingredient_key
+        tests: [unique, not_null]
+      - name: ingredient
+        tests: [unique, not_null]
+  - name: fact_recipe_ingredient
+    columns:
+      - name: recipe_id
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_recipe'), field: recipe_id}
+  - name: recipe_allergen_safety
+    columns:
+      - name: allergen
+        tests:
+          - accepted_values:
+              values: [milk, egg, fish, shellfish, tree_nut, peanut, wheat, soy, sesame]

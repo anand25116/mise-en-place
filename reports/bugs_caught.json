@@ -1,0 +1,56 @@
+[
+ {
+  "bug": "Plural meat words slipped through",
+  "example": "\"2 whole chickens\" did not match chicken, so Roast Sticky Chicken was labelled vegetarian and planned for a vegetarian",
+  "caught_by": "a planner spot check, then the new test no_meat_in_vegetarian_recipes",
+  "fix": "match tags on the raw line plus the parsed singular name"
+ },
+ {
+  "bug": "Alternatives and brackets were dropped",
+  "example": "\"margarine or butter\" and \"oil (peanut or sesame)\" lost butter, peanut and sesame",
+  "caught_by": "no_allergen_leaks_in_raw_text (146 lines on first run)",
+  "fix": "tag from the whole raw line, not only the cleaned name"
+ },
+ {
+  "bug": "Cuts of meat with no animal named",
+  "example": "chuck roast, sirloin, prime rib, rib-eye, pastrami, Boston butt",
+  "caught_by": "an audit query over vegetarian recipes, now part of no_meat_in_vegetarian_recipes",
+  "fix": "a second meat rule for cuts and cured meats"
+ },
+ {
+  "bug": "Fish the list did not know",
+  "example": "walleye, skate, roe, caviar, squid, octopus",
+  "caught_by": "the same audit",
+  "fix": "longer fish list, molluscs counted with shellfish, unnamed fillets treated as fish"
+ },
+ {
+  "bug": "Allergens hidden in prepared foods",
+  "example": "pesto (milk, nuts), ranch (milk), hoisin (soy, wheat), cream of mushroom soup (wheat), chocolate chips (milk)",
+  "caught_by": "golden_ingredients_tagged_correctly, after adding these to the hand-labelled list",
+  "fix": "rules for prepared foods"
+ },
+ {
+  "bug": "\"Flour or corn tortillas\" called wheat-free",
+  "example": "the corn tortilla exception also hid the flour tortilla, and the grocery list said all-purpose flour",
+  "caught_by": "no_allergen_leaks_in_raw_text, after adding wheat to it",
+  "fix": "a rule for flour tortillas, and the parser reads \"X or Y Z\" as \"X Z\""
+ },
+ {
+  "bug": "Meat substitutes parsed as meat",
+  "example": "\"vegetarian ground beef substitute\" became plain ground beef on the grocery list",
+  "caught_by": "reading a vegan plan's grocery list",
+  "fix": "the parser keeps vegetarian, vegan and meatless in the name"
+ },
+ {
+  "bug": "False alarms",
+  "example": "cauliflower \"steaks\", custard powder, scalloped potatoes, coconut milk, nutmeg",
+  "caught_by": "the same tests failing the other way",
+  "fix": "exclusion patterns, each with a golden row so it stays fixed"
+ },
+ {
+  "bug": "Drinks filed as world cuisine",
+  "example": "the first plan served Beer Margaritas and Sangria for dinner",
+  "caught_by": "reading the first plan",
+  "fix": "a dinner filter on titles in dbt, not in the planner"
+ }
+]
