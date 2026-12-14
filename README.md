@@ -13,7 +13,7 @@ recipe.csv (Hugging Face)
   -> bronze   pipeline/ingest.py   raw rows as parquet, sha256 + load time
   -> silver   pipeline/parse.py    quantity, unit, pack size, ingredient name for 311,060 lines
   -> gold     dbt (DuckDB)         fact_recipe_ingredient, dim_recipe, dim_ingredient, recipe_allergen_safety
-  -> tests    dbt build            25 tests; a failure stops the run
+  -> tests    dbt build            15 data tests; a failure stops the run
   -> planner  planner/plan.py      weekly plan + a 500-family simulation
   -> web      web/pool.json + web/planner.js, the same planner in the browser
 ```
