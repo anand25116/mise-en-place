@@ -1,0 +1,29 @@
+name: mise_en_place
+version: "1.0.0"
+config-version: 2
+profile: mise_en_place
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+vars:
+  silver_path: "../data/silver"
+  min_parse_rate: 0.99
+  # titles in dinner categories that are really drinks or desserts
+  not_a_dinner: 'cakes?\b|cookies?|brownie|frosting|icing|muffin|margarita|sangria|cocktail|punch\b|smoothie|martini|mojito|lemonade|daiquiri|liqueur|\btea\b|coffee|latte|shake\b|eggnog|baklava|tiramisu|tres leches|\bflan\b|pudding|candy|truffle|\btart\b|cobbler|\bcrisp\b|sorbet|ice cream|cannoli|churro|sopapilla|dessert|sweet rolls?|cinnamon rolls?|biscotti|scones?|croissant|madeleines?'
+  # ...or a component (a sauce, a rub) unless the title says what it goes with
+  component_suffix: '\b(seasoning|rub|sauce|dressing|marinade|wrappers?|dough|stock|broth|spice|mix|gravy|salsa|paste|pesto|butter|glaze|jam|jelly|relish|chutney|dip|vinaigrette|aioli|hummus|guacamole|tortillas?|naan|pitas?|seasoned salt|filling|pastry)( [ivx]+)?$'
+seeds:
+  mise_en_place:
+    tag_rules:
+      +column_types: {rule_type: varchar, tag: varchar, pattern: varchar, exclude_pattern: varchar}
+    golden_ingredients:
+      +column_types: {name: varchar, expected_allergens: varchar}
+models:
+  mise_en_place:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+flags:
+  send_anonymous_usage_stats: false

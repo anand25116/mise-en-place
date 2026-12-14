@@ -1,0 +1,292 @@
+{
+ "load": {
+  "source": "https://huggingface.co/datasets/Shengtao/recipe/resolve/main/recipe.csv",
+  "sha256": "46fa522b43cc29a7adfd04886464501c23fe27b234a20fee3628d02fbe6cce2f",
+  "rows": 32722,
+  "loaded_at": "2026-12-14T20:25:25Z"
+ },
+ "parse": {
+  "bronze_rows": 32722,
+  "recipes": 32719,
+  "lines": 311060,
+  "lines_with_name": 311004,
+  "distinct_names": 12338
+ },
+ "gold": {
+  "recipes": 32719,
+  "dinners": 11483,
+  "vegetarian": 16702,
+  "vegan": 4080,
+  "unparsed": 55,
+  "ingredients": 12297,
+  "lines": 311060
+ },
+ "safe_by_allergen": {
+  "milk": 12868,
+  "wheat": 15032,
+  "egg": 21841,
+  "fish": 28557,
+  "tree_nut": 28925,
+  "shellfish": 29952,
+  "soy": 30359,
+  "sesame": 31532,
+  "peanut": 31710
+ },
+ "rules": 22,
+ "golden_rows": 70,
+ "examples": [
+  {
+   "raw": "2 (8 ounce) packages cream cheese, softened",
+   "qty": 2.0,
+   "unit": "package",
+   "pack": [
+    8.0,
+    "oz"
+   ],
+   "name": "cream cheese",
+   "tags": [
+    "milk"
+   ]
+  },
+  {
+   "raw": "1 \u00bd pounds skinless, boneless chicken breast halves - cut into cubes",
+   "qty": 1.5,
+   "unit": "lb",
+   "pack": [
+    null,
+    null
+   ],
+   "name": "chicken breast",
+   "tags": [
+    "meat"
+   ]
+  },
+  {
+   "raw": "3 tablespoons margarine or butter",
+   "qty": 3.0,
+   "unit": "tbsp",
+   "pack": [
+    null,
+    null
+   ],
+   "name": "margarine",
+   "tags": [
+    "milk"
+   ]
+  },
+  {
+   "raw": "1 (14 ounce) package vegetarian ground beef substitute",
+   "qty": 1.0,
+   "unit": "package",
+   "pack": [
+    14.0,
+    "oz"
+   ],
+   "name": "vegetarian ground beef",
+   "tags": []
+  },
+  {
+   "raw": "2 cups oil (peanut or sesame), for frying",
+   "qty": 2.0,
+   "unit": "cup",
+   "pack": [
+    null,
+    null
+   ],
+   "name": "oil",
+   "tags": [
+    "peanut",
+    "sesame"
+   ]
+  },
+  {
+   "raw": "1 pinch salt and ground black pepper to taste",
+   "qty": 1.0,
+   "unit": "pinch",
+   "pack": [
+    null,
+    null
+   ],
+   "name": "salt black pepper",
+   "tags": []
+  }
+ ],
+ "tests": [
+  {
+   "name": "golden_ingredients_tagged_correctly",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "not_null_dim_ingredient_ingredient_key",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "not_null_dim_ingredient_ingredient",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "unique_dim_ingredient_ingredient",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "unique_dim_ingredient_ingredient_key",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "not_null_fact_recipe_ingredient_recipe_id",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "parse_rate_above_threshold",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "dbt_utils_free_range_dim_recipe_rating__5__0",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "not_null_dim_recipe_title",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "not_null_dim_recipe_recipe_id",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "no_meat_in_vegetarian_recipes",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "unique_dim_recipe_recipe_id",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "relationships_fact_recipe_ingredient_recipe_id__recipe_id__ref_dim_recipe_",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "accepted_values_recipe_allergen_safety_allergen__milk__egg__fish__shellfish__tree_nut__peanut__wheat__soy__sesame",
+   "status": "pass",
+   "failures": 0
+  },
+  {
+   "name": "no_allergen_leaks_in_raw_text",
+   "status": "pass",
+   "failures": 0
+  }
+ ],
+ "bugs_caught": [
+  {
+   "bug": "Plural meat words slipped through",
+   "example": "\"2 whole chickens\" did not match chicken, so Roast Sticky Chicken was labelled vegetarian and planned for a vegetarian",
+   "caught_by": "a planner spot check, then the new test no_meat_in_vegetarian_recipes",
+   "fix": "match tags on the raw line plus the parsed singular name"
+  },
+  {
+   "bug": "Alternatives and brackets were dropped",
+   "example": "\"margarine or butter\" and \"oil (peanut or sesame)\" lost butter, peanut and sesame",
+   "caught_by": "no_allergen_leaks_in_raw_text (146 lines on first run)",
+   "fix": "tag from the whole raw line, not only the cleaned name"
+  },
+  {
+   "bug": "Cuts of meat with no animal named",
+   "example": "chuck roast, sirloin, prime rib, rib-eye, pastrami, Boston butt",
+   "caught_by": "an audit query over vegetarian recipes, now part of no_meat_in_vegetarian_recipes",
+   "fix": "a second meat rule for cuts and cured meats"
+  },
+  {
+   "bug": "Fish the list did not know",
+   "example": "walleye, skate, roe, caviar, squid, octopus",
+   "caught_by": "the same audit",
+   "fix": "longer fish list, molluscs counted with shellfish, unnamed fillets treated as fish"
+  },
+  {
+   "bug": "Allergens hidden in prepared foods",
+   "example": "pesto (milk, nuts), ranch (milk), hoisin (soy, wheat), cream of mushroom soup (wheat), chocolate chips (milk)",
+   "caught_by": "golden_ingredients_tagged_correctly, after adding these to the hand-labelled list",
+   "fix": "rules for prepared foods"
+  },
+  {
+   "bug": "\"Flour or corn tortillas\" called wheat-free",
+   "example": "the corn tortilla exception also hid the flour tortilla, and the grocery list said all-purpose flour",
+   "caught_by": "no_allergen_leaks_in_raw_text, after adding wheat to it",
+   "fix": "a rule for flour tortillas, and the parser reads \"X or Y Z\" as \"X Z\""
+  },
+  {
+   "bug": "Meat substitutes parsed as meat",
+   "example": "\"vegetarian ground beef substitute\" became plain ground beef on the grocery list",
+   "caught_by": "reading a vegan plan's grocery list",
+   "fix": "the parser keeps vegetarian, vegan and meatless in the name"
+  },
+  {
+   "bug": "False alarms",
+   "example": "cauliflower \"steaks\", custard powder, scalloped potatoes, coconut milk, nutmeg",
+   "caught_by": "the same tests failing the other way",
+   "fix": "exclusion patterns, each with a golden row so it stays fixed"
+  },
+  {
+   "bug": "Drinks filed as world cuisine",
+   "example": "the first plan served Beer Margaritas and Sangria for dinner",
+   "caught_by": "reading the first plan",
+   "fix": "a dinner filter on titles in dbt, not in the planner"
+  }
+ ],
+ "simulation": {
+  "families": 500,
+  "median": {
+   "shared_groceries": 19.0,
+   "no_reuse_groceries": 41.0,
+   "separate_groceries": 109.5,
+   "shared_dishes": 1.0,
+   "separate_dishes": 3.86
+  },
+  "by_size": {
+   "2": {
+    "shared_groceries": 19,
+    "no_reuse_groceries": 59,
+    "separate_groceries": 74,
+    "shared_dishes": 1.0,
+    "separate_dishes": 2.0,
+    "families": 113
+   },
+   "3": {
+    "shared_groceries": 19,
+    "no_reuse_groceries": 41,
+    "separate_groceries": 99,
+    "shared_dishes": 1.0,
+    "separate_dishes": 3.0,
+    "families": 131
+   },
+   "4": {
+    "shared_groceries": 19.0,
+    "no_reuse_groceries": 41.0,
+    "separate_groceries": 120.0,
+    "shared_dishes": 1.0,
+    "separate_dishes": 4.0,
+    "families": 118
+   },
+   "5": {
+    "shared_groceries": 19.0,
+    "no_reuse_groceries": 41.0,
+    "separate_groceries": 139.5,
+    "shared_dishes": 1.0,
+    "separate_dishes": 5.0,
+    "families": 138
+   }
+  },
+  "one_dish_every_night": 1.0
+ }
+}

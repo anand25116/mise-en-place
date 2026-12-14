@@ -1,0 +1,71 @@
+name,expected_allergens
+butter,milk
+peanut butter,peanut
+almond milk,tree_nut
+coconut milk,
+cream of tartar,
+nutmeg,
+water chestnut,
+butternut squash,
+eggplant,
+egg,egg
+mayonnaise,egg
+vegan mayonnaise,
+soy sauce,soy|wheat
+tamari,soy
+all purpose flour,wheat
+almond flour,tree_nut
+rice flour,
+corn tortilla,
+flour tortilla,wheat
+worcestershire sauce,fish
+vegan worcestershire sauce,
+fish sauce,fish
+shrimp,shellfish
+oyster sauce,shellfish|soy
+oyster mushroom,
+imitation crabmeat,fish
+sesame oil,sesame
+tahini,sesame
+pine nut,tree_nut
+parmesan cheese,milk
+cream cheese,milk
+condensed cream of mushroom soup,milk|wheat
+tofu,soy
+miso paste,soy
+panko bread crumb,wheat
+beer,wheat
+ginger beer,
+rice noodle,
+egg noodle,egg|wheat
+gluten free all purpose flour,
+buttermilk,milk
+peanut oil,peanut
+cashew,tree_nut
+pecan,tree_nut
+crab boil seasoning,shellfish
+lobster tail,shellfish
+salmon fillet,fish
+olive oil,
+onion,
+garlic,
+salt,
+butter lettuce,
+caesar dressing,egg|fish|milk
+anchovies,fish
+shea butter,
+egg roll wrapper,egg|wheat
+margarine or butter,milk
+oil (peanut or sesame),peanut|sesame
+basil pesto,milk|tree_nut
+ranch dressing,milk
+chocolate chips,milk
+hoisin sauce,soy|wheat
+mixed nuts,tree_nut
+corn tortillas,
+rice noodles,
+walleye fillets,fish
+squid,shellfish
+custard powder,
+scalloped potatoes,
+flour or corn tortillas,wheat
