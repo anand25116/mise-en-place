@@ -69,7 +69,7 @@ Simulated on 500 random families (2 to 5 people, 15% vegetarian, 5% vegan, 30% w
 |---|---|---|
 | Everyone picks their own dinners | 110 | 3.9 |
 | One shared dish a night, no grocery reuse | 41 | 1 |
-| Mise en Place | 19 | 1 |
+| Mise en Place | 22 | 1 |
 
 Every family got one dinner everyone could eat on all 7 nights. The cost is that the shared
 dish follows the strictest diet at the table. These are simulated families, not real households.

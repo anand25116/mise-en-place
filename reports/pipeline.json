@@ -14,7 +14,7 @@
  },
  "gold": {
   "recipes": 32719,
-  "dinners": 11483,
+  "dinners": 11316,
   "vegetarian": 16702,
   "vegan": 4080,
   "unparsed": 55,
@@ -118,12 +118,12 @@
    "failures": 0
   },
   {
-   "name": "not_null_dim_ingredient_ingredient_key",
+   "name": "not_null_dim_ingredient_ingredient",
    "status": "pass",
    "failures": 0
   },
   {
-   "name": "not_null_dim_ingredient_ingredient",
+   "name": "not_null_dim_ingredient_ingredient_key",
    "status": "pass",
    "failures": 0
   },
@@ -148,7 +148,7 @@
    "failures": 0
   },
   {
-   "name": "dbt_utils_free_range_dim_recipe_rating__5__0",
+   "name": "not_null_dim_recipe_recipe_id",
    "status": "pass",
    "failures": 0
   },
@@ -158,7 +158,7 @@
    "failures": 0
   },
   {
-   "name": "not_null_dim_recipe_recipe_id",
+   "name": "dbt_utils_free_range_dim_recipe_rating__5__0",
    "status": "pass",
    "failures": 0
   },
@@ -247,9 +247,9 @@
  "simulation": {
   "families": 500,
   "median": {
-   "shared_groceries": 19.0,
+   "shared_groceries": 22.0,
    "no_reuse_groceries": 41.0,
-   "separate_groceries": 109.5,
+   "separate_groceries": 110.0,
    "shared_dishes": 1.0,
    "separate_dishes": 3.86
   },
@@ -263,25 +263,25 @@
     "families": 113
    },
    "3": {
-    "shared_groceries": 19,
+    "shared_groceries": 22,
     "no_reuse_groceries": 41,
-    "separate_groceries": 99,
+    "separate_groceries": 100,
     "shared_dishes": 1.0,
     "separate_dishes": 3.0,
     "families": 131
    },
    "4": {
-    "shared_groceries": 19.0,
+    "shared_groceries": 26.0,
     "no_reuse_groceries": 41.0,
-    "separate_groceries": 120.0,
+    "separate_groceries": 121.0,
     "shared_dishes": 1.0,
     "separate_dishes": 4.0,
     "families": 118
    },
    "5": {
-    "shared_groceries": 19.0,
+    "shared_groceries": 26.0,
     "no_reuse_groceries": 41.0,
-    "separate_groceries": 139.5,
+    "separate_groceries": 140.0,
     "shared_dishes": 1.0,
     "separate_dishes": 5.0,
     "families": 138

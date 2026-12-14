@@ -21,7 +21,7 @@ MAINS = ["chicken", "turkey", "beef", "steak", "pork", "ham", "sausage", "bacon"
          "crab", "scallop", "fish", "tofu", "lentil", "chickpea", "garbanzo bean", "black bean", "bean", "egg", "cheese",
          "mushroom", "potato", "pasta", "rice"]
 STYLES = ["soup", "chili", "stew", "curry", "lasagna", "taco", "enchilada", "burrito", "casserole", "pasta", "spaghetti",
-          "salad", "pizza", "burger", "sandwich", "stir fry", "kabob", "pie", "chowder", "fried rice", "quesadilla"]
+          "salad", "pizza", "burger", "sandwich", "macaroni", "mac and cheese", "noodle", "stir fry", "kabob", "pie", "chowder", "fried rice", "quesadilla"]
 
 
 
